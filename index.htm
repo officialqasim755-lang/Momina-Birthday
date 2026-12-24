@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe8f0">
+<title>Momina's Birthday Celebration 🎀</title>
+<style>
+:root{--pink:#ff75a7;--rose:#bd527e;--plum:#713c60;--cream:#fffaf5;--lav:#eee8ff;--gold:#ffd77a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--plum);background:linear-gradient(135deg,#ffe5ef,#fff5e9 55%,#eee8ff)}
+.page{display:none;min-height:100svh;padding:54px 16px 34px;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}.page.active{display:flex;animation:pageIn .65s cubic-bezier(.2,.8,.2,1)}
+.panel{width:min(720px,100%);padding:clamp(23px,5vw,48px);border:1px solid #fff;border-radius:30px;background:#ffffffd9;box-shadow:0 20px 65px #9c52741c;backdrop-filter:blur(12px);position:relative;z-index:2}
+h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.1;margin:10px 0 16px;color:var(--rose)}h2{font-size:clamp(1.45rem,5vw,2.1rem);color:var(--rose);margin:12px 0}p{font-size:1.06rem;line-height:1.7}.eyebrow{font-size:.83rem;letter-spacing:.13em;text-transform:uppercase;color:#a66b89}.small{font-size:.88rem;opacity:.75}.hero{font-size:clamp(4rem,15vw,7rem);line-height:1.2;margin:12px}.sticker{font-size:clamp(2.8rem,10vw,5rem);display:inline-block;animation:bob 2s ease-in-out infinite}.actions{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin:25px auto 4px;min-height:60px;position:relative;max-width:430px}
+button{border:0;border-radius:999px;padding:14px 27px;font-size:1rem;font-weight:800;cursor:pointer;color:white;background:linear-gradient(135deg,#ff80aa,#d85d91);box-shadow:0 9px 22px #d85d9138;transition:transform .18s,filter .18s;touch-action:manipulation}
+button:focus-visible{outline:3px solid #8d5cdb;outline-offset:4px}button:hover{filter:brightness(1.04)}button.secondary{background:#fff;color:var(--rose);border:1px solid #f3c2d5;box-shadow:none}
+.choice-area{height:110px;position:relative;display:flex;justify-content:center;align-items:center;gap:18px;margin:20px auto 0;max-width:440px}
+.dodge{position:relative;transition:transform .18s ease}
+.next{margin-top:22px}.progress{position:absolute;top:17px;left:0;right:0;font-size:.78rem;letter-spacing:.1em;opacity:.55;z-index:3}
+.floaty{position:fixed;bottom:-100px;z-index:5;pointer-events:none;animation:floatUp linear forwards;font-size:38px}
+@keyframes floatUp{to{transform:translateY(-125vh) rotate(25deg);opacity:0}}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-9deg)}25%{transform:translateY(-18px) rotate(9deg)}50%{transform:translateY(0) rotate(-9deg)}75%{transform:translateY(-12px) rotate(9deg)}}
+@keyframes pop{0%{transform:scale(.2);opacity:0}65%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:.15}}
+.dancers{display:flex;justify-content:center;gap:clamp(8px,4vw,25px);font-size:clamp(3rem,12vw,5.5rem);margin:18px 0}.dancers span{display:inline-block;animation:dance .8s ease-in-out infinite}.dancers span:nth-child(2){animation-delay:.16s}.dancers span:nth-child(3){animation-delay:.32s}
+.count{font-size:clamp(5rem,22vw,9rem);font-weight:950;color:var(--rose);animation:pop .55s ease}
+.cake{font-size:clamp(6rem,22vw,9rem);cursor:pointer;display:inline-block;filter:drop-shadow(0 9px 8px #8d526022);user-select:none;transition:transform .2s}.cake:active{transform:scale(.9)}
+.candles{font-size:30px;letter-spacing:7px;min-height:42px}
+.balloon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px auto;max-width:430px}
+.popballoon{border:0;border-radius:50% 50% 48% 48%;width:clamp(76px,20vw,112px);height:clamp(95px,25vw,135px);margin:auto;padding:0;font-size:2.8rem;color:white;position:relative;box-shadow:inset -9px -8px 0 #0000000c,0 9px 16px #8f52751a}
+.popballoon:after{content:"";position:absolute;bottom:-18px;left:50%;height:20px;border-left:1px solid #ad7c94}
+.giftbox{background:#fff1f6;border:1px solid #ffd2e1;border-radius:20px;padding:16px 8px;cursor:pointer;font-size:2.7rem;transition:.2s}.giftbox:hover{transform:translateY(-5px) rotate(-3deg)}.giftbox span{display:block;font-size:.82rem;color:var(--rose);margin-top:7px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}.wishcard{background:linear-gradient(145deg,#fff,#fff0f5);border:1px solid #f6d4e0;border-radius:18px;padding:17px}.wishcard b{display:block;color:var(--rose);margin-bottom:5px}
+.letter{max-width:500px;margin:20px auto;background:#fffaf0;border:2px solid #f1c9ac;border-radius:16px;padding:clamp(20px,5vw,34px);box-shadow:0 12px 30px #a65a3820;transform:rotate(-.5deg)}
+.confetti{position:fixed;top:-30px;z-index:9;pointer-events:none;font-size:22px;animation:fall 3.8s linear forwards}
+.sparkle{color:#e7a832}
+@media(max-width:470px){.cards{grid-template-columns:1fr 1fr}.panel{border-radius:24px}.choice-area{gap:10px}.choice-area button{padding:13px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section class="page active" id="p1"><div class="panel"><div class="eyebrow">A little birthday surprise</div><div class="hero">🎀✨</div><h1>Hi, Momina!</h1><p>A little celebration is waiting for you.<br>Shall we begin this lovely birthday adventure?</p><div class="choice-area" id="introChoices"><button class="dodge" id="yesBtn" onclick="go(2)">YES! ✨</button><button class="secondary dodge" id="noBtn" onclick="dodgeButton(this)">NO 🙈</button></div><p class="small">P.S. These buttons are feeling a little playful!</p></div></section>
+
+<section class="page" id="p2"><div class="progress">01 / 09 · THE COUNTDOWN</div><div class="panel"><div class="eyebrow">Get ready, Momina</div><div class="count" id="countNum">3</div><h2 id="countText">Something lovely is coming...</h2><div class="dancers"><span>🐰</span><span>🐻</span><span>🐼</span></div><p class="small">A little countdown to a big smile!</p></div></section>
+
+<section class="page" id="p3"><div class="progress">02 / 09 · THE CELEBRATION</div><div class="panel"><div class="eyebrow">Today is all about you</div><div class="dancers"><span>🐻</span><span>🐰</span><span>🐱</span></div><h1>Happy Birthday, Momina!</h1><h2>🎉 25 December 🎉</h2><p>Wishing you a day filled with laughter, lovely surprises and beautiful memories.</p><div class="hero">🎂🎈🌸</div><button class="next" onclick="go(4)">Let's celebrate more →</button></div></section>
+
+<section class="page" id="p4"><div class="progress">03 / 09 · MAKE A WISH</div><div class="panel"><div class="sticker">🧁</div><h1>Make a Birthday Wish!</h1><p>Close your eyes for a moment, make a lovely wish, then tap the cake to blow out the candles.</p><div class="candles" id="candles">🕯️ 🕯️ 🕯️</div><div class="cake" role="button" tabindex="0" onclick="blowCandles()" onkeydown="if(event.key==='Enter'||event.key===' ')blowCandles()">🎂</div><p id="cakeHint" class="small">Tap the cake!</p><button id="cakeNext" class="next" style="display:none" onclick="go(5)">Wish made! →</button></div></section>
+
+<section class="page" id="p5"><div class="progress">04 / 09 · POP THE BALLOONS</div><div class="panel"><div class="sticker">🎈</div><h1>Pop, Pop, Hooray!</h1><p>Tap all six balloons and see what little surprises are hiding inside.</p><div class="balloon-grid" id="balloonGrid"><button class="popballoon" style="background:#ff8db3" onclick="popBalloon(this,'🌷 A day full of beautiful moments!')">🎈</button><button class="popballoon" style="background:#a995ef" onclick="popBalloon(this,'⭐ A sky full of dreams!')">🎈</button><button class="popballoon" style="background:#ffc66e" onclick="popBalloon(this,'🍬 A little extra sweetness!')">🎈</button><button class="popballoon" style="background:#78c9c2" onclick="popBalloon(this,'🦋 A year full of new adventures!')">🎈</button><button class="popballoon" style="background:#f18d83" onclick="popBalloon(this,'🎁 Many happy surprises!')">🎈</button><button class="popballoon" style="background:#ed9bd0" onclick="popBalloon(this,'💖 Lots of reasons to smile!')">🎈</button></div><p id="balloonMsg" class="small">Pop the balloons to reveal your surprises.</p><button id="balloonNext" class="next" style="display:none" onclick="go(6)">Continue →</button></div></section>
+
+<section class="page" id="p6"><div class="progress">05 / 09 · LITTLE PRESENTS</div><div class="panel"><div class="sticker">🎁</div><h1>Surprise Gifts!</h1><p>Choose each present to unwrap a little birthday wish.</p><div class="balloon-grid"><button class="giftbox" onclick="openGift(this,'🌞 May your days be bright and cheerful!')">🎁<span>Gift 1</span></button><button class="giftbox" onclick="openGift(this,'🌈 May beautiful opportunities find you!')">🎁<span>Gift 2</span></button><button class="giftbox" onclick="openGift(this,'🧸 A cuddly little hug, just for you!')">🎁<span>Gift 3</span></button></div><p id="giftMsg" class="small">Open all three gifts!</p><button class="next" onclick="go(7)">Next surprise →</button></div></section>
+
+<section class="page" id="p7"><div class="progress">06 / 09 · TEDDY DELIVERY</div><div class="panel"><div class="eyebrow">Special delivery!</div><div class="hero">🧸</div><h1>A Sweet Delivery for Momina</h1><p>Our little teddy has brought a birthday treat all the way to you!</p><div class="dancers"><span>🐻</span><span>🍰</span><span>🐰</span></div><p>May life always bring you the sweetest moments.</p><button class="next" onclick="go(8)">Open your birthday card 💌</button></div></section>
+
+<section class="page" id="p8"><div class="progress">07 / 09 · A CARD FOR YOU</div><div class="panel"><div class="sticker">💌</div><h1>A Little Birthday Card</h1><div class="letter"><div class="hero">🌸</div><h2>Dear Momina,</h2><p>May this new year of your life bring you countless reasons to smile, wonderful memories to cherish and the courage to follow every dream.</p><p>Keep being your lovely, wonderful self. The world is brighter with your smile in it.</p><div class="sparkle">With warmest wishes ✨</div></div><button class="next" onclick="go(9)">Read your wishes →</button></div></section>
+
+<section class="page" id="p9"><div class="progress">08 / 09 · BEST WISHES</div><div class="panel"><div class="sticker">🌷</div><h1>For a Wonderful Year Ahead</h1><div class="cards"><div class="wishcard"><b>🌟 Happiness</b>May your days be full of joy.</div><div class="wishcard"><b>🌈 Success</b>May your efforts bloom.</div><div class="wishcard"><b>🦋 Adventures</b>May new doors open for you.</div><div class="wishcard"><b>💐 Good Health</b>May you feel your best.</div><div class="wishcard"><b>✨ Dreams</b>May your wishes come true.</div><div class="wishcard"><b>🎀 Memories</b>May you collect beautiful ones.</div></div><h2>Happy Birthday, Momina! 🎂</h2><button class="next" onclick="go(10)">One last little surprise →</button></div></section>
+
+<section class="page" id="p10"><div class="progress">09 / 09 · THE FINAL SPARKLE</div><div class="panel"><div class="dancers"><span>🐼</span><span>🐻</span><span>🐰</span></div><div class="hero">🎊🎂🎊</div><h1>Keep Smiling, Momina!</h1><p>May 25 December bring the start of a year that is kinder, brighter and more beautiful than ever.</p><h2>Happy 23rd Birthday! 💗</h2><p class="small">A little birthday corner made to celebrate you.</p><button class="next" onclick="replay()">Celebrate Again! 🎉</button></div></section>
+
+<script>
+const totalBalloons=6,totalGifts=3;let popped=0,gifted=0,hasBlown=false;
+function go(n){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');window.scrollTo(0,0);
+ if(n===2)startCountdown();if(n===3||n===10)party(18);
+}
+function dodgeButton(btn){
+ const area=document.getElementById('introChoices');const yes=document.getElementById('yesBtn');
+ // Both answers playfully dodge; NO never navigates anywhere.
+ const dx=(Math.random()>.5?1:-1)*(65+Math.random()*85);
+ const dy=(Math.random()>.5?1:-1)*(12+Math.random()*24);
+ btn.style.transform=`translate(${dx}px,${dy}px)`;
+ btn.style.zIndex='4';
+ setTimeout(()=>{btn.style.transform='translate(0,0)';},1250);
+}
+let yesBusy=false;
+const yesButton=document.getElementById('yesBtn');
+function dodgeYes(){
+ if(yesBusy)return;yesBusy=true;
+ const dx=(Math.random()>.5?1:-1)*(75+Math.random()*85);
+ yesButton.style.transform=`translate(${dx}px,${Math.random()>.5?12:-12}px)`;
+ setTimeout(()=>{yesButton.style.transform='translate(0,0)';yesBusy=false;},1350);
+}
+yesButton.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodgeYes();});
+yesButton.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){e.preventDefault();dodgeYes();}});
+let countdownStarted=false;
+function startCountdown(){
+ if(countdownStarted)return;countdownStarted=true;let n=3;
+ const num=document.getElementById('countNum'),txt=document.getElementById('countText');
+ const timer=setInterval(()=>{n--;if(n>0){num.textContent=n;}else{clearInterval(timer);num.textContent='🎉';txt.textContent='Let the celebration begin!';setTimeout(()=>go(3),850);}},850);
+}
+function party(count=14){
+ const icons=['🎈','🎉','✨','💖','🌸','⭐','🎊'];
+ for(let i=0;i<count;i++){setTimeout(()=>{const el=document.createElement('div');el.className='floaty';el.textContent=icons[Math.floor(Math.random()*icons.length)];el.style.left=Math.random()*96+'vw';el.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),8500);},i*90);}
+ confetti(25);
+}
+function confetti(count=22){
+ const bits=['💗','✨','🌸','🎉','💕','⭐','🎊'];
+ for(let i=0;i<count;i++){const el=document.createElement('div');el.className='confetti';el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2.7+Math.random()*2)+'s';document.body.appendChild(el);setTimeout(()=>el.remove(),5200);}
+}
+function blowCandles(){if(hasBlown)return;hasBlown=true;document.getElementById('candles').textContent='💨 💨 💨';document.getElementById('cakeHint').textContent='Your wish is on its way! ✨';document.getElementById('cakeNext').style.display='inline-block';party(20);}
+function popBalloon(btn,msg){if(btn.dataset.popped)return;btn.dataset.popped='1';btn.textContent='💥';btn.style.transform='scale(.1)';btn.style.opacity='.25';btn.disabled=true;document.getElementById('balloonMsg').textContent=msg;popped++;if(popped===totalBalloons){document.getElementById('balloonMsg').textContent='You popped them all! What a celebration! 🎉';document.getElementById('balloonNext').style.display='inline-block';party(15);}}
+function openGift(btn,msg){if(btn.dataset.opened)return;btn.dataset.opened='1';btn.innerHTML='💝<span>Opened!</span>';document.getElementById('giftMsg').textContent=msg;gifted++;if(gifted===totalGifts)document.getElementById('giftMsg').textContent='All your little gifts are unwrapped! 💖';}
+function replay(){countdownStarted=false;go(1);party(20);}
+</script>
+</body>
+</html>
